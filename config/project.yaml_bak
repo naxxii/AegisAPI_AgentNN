@@ -1,0 +1,12 @@
+project: AegisAPI AgentNN
+base_url: "https://jsonplaceholder.typicode.com"
+timeouts:
+  connect: 5
+  read: 20
+
+
+oauth:
+  token_url: ""
+  client_id: ""
+  client_secret: ""
+  scope: ""

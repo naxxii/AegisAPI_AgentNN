@@ -1,0 +1,4 @@
+# file: D:\AegisAPI_AgentNN\hypothesis_jsonschema.py
+# hypothesis_version: 6.137.1
+
+['#/', '$ref', '.yaml', '.yml', '/', 'OPENAPI_SPEC_PATH', 'allOf', 'anyOf', 'array', 'boolean', 'inputs', 'integer', 'items', 'maxLength', 'max_value', 'maximum', 'minLength', 'min_value', 'minimum', 'number', 'object', 'oneOf', 'openapi.json', 'openapi.yaml', 'openapi.yml', 'properties', 'r', 'required', 'string', 'type', 'utf-8', '~', '~0', '~1']

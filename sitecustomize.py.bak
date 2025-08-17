@@ -1,0 +1,24 @@
+# sitecustomize.py
+from __future__ import annotations
+import os
+import sys
+import pathlib
+import builtins
+
+ROOT = pathlib.Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+# Default OPENAPI_SPEC_PATH if not provided
+if not os.getenv("OPENAPI_SPEC_PATH"):
+    for cand in ("openapi.yaml", "openapi.yml", "inputs/openapi.yaml", "inputs/openapi.yml"):
+        if (ROOT / cand).exists():
+            os.environ["OPENAPI_SPEC_PATH"] = str(ROOT / cand)
+            break
+
+try:
+    from utils.schema_strategies import strategy_from_schema
+    builtins.strategy_from_schema = strategy_from_schema  # tests can call it without import
+except Exception:
+    # Don't block test collection if something goes wrong; the conftest fallback will handle it.
+    pass

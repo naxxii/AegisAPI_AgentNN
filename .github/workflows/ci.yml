@@ -1,0 +1,41 @@
+
+name: AegisAPI CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: |
+          python -m pip install -U pip
+          python -m pip install -e .
+      - name: Generate tests
+        run: |
+          python cli.py generate inputs/openapi.yaml --out tests_generated/
+      - name: Run tests
+        run: |
+          python cli.py run --tests tests_generated/ --report reports/
+      - name: Learn from telemetry
+        run: |
+          python cli.py learn || true
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: aegis-artifacts
+          path: |
+            reports/report.html
+            data/telemetry.jsonl
+            models/neg_nn.npz
+
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-html
+          path: reports/report.html

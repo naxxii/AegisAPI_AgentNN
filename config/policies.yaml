@@ -1,0 +1,18 @@
+coverage:
+  scenarios: [happy_path, auth_negative, schema_contract, boundary, error_codes]
+negatives:
+  mode: auto
+  expected_error_statuses: [400, 404, 409]
+  expected_auth_statuses: [401, 403, 400]
+retries:
+  max: 1
+  backoff_ms: 0
+  retry_on_statuses: [429, 502, 503, 504]
+tolerances:
+  numeric_abs: 0.01
+  time_skew_sec: 2
+  allow_additional_fields: true
+  order_insensitive_lists: true
+timeouts:
+  connect: 5
+  read: 20
